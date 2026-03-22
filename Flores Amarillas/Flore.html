@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Flores Amarillas 💛</title>
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  background: radial-gradient(circle at center, #1a1a1a, #000);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* TEXTO */
+h1{
+  position:absolute;
+  top:10%;
+  width:100%;
+  text-align:center;
+  font-size:45px;
+  color:#ffd700;
+  text-shadow:0 0 20px #ffd700, 0 0 40px #ffcc00;
+  animation: aparecer 2s ease-in-out;
+}
+
+/* TEXTO CENTRO */
+#centro{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform: translate(-50%, -50%);
+  font-size:35px;
+  color:#fff;
+  text-align:center;
+  text-shadow: 0 0 10px #000000, 0 0 20px #ff0000;
+  opacity:0;
+  animation: aparecerCentro 3s ease-in-out forwards;
+  animation-delay:2s;
+}
+
+/* MENSAJE */
+#mensaje{
+  position:absolute;
+  bottom:15%;
+  width:100%;
+  text-align:center;
+  font-size:26px;
+  color:white;
+  opacity:0;
+  transition:2s;
+}
+
+/* FLORES */
+.flor{
+  position:absolute;
+  width:30px;
+  height:30px;
+  background: yellow;
+  border-radius:50%;
+  box-shadow: 
+    0 -15px 0 yellow,
+    0 15px 0 yellow,
+    15px 0 0 yellow,
+    -15px 0 0 yellow;
+  animation: subir linear infinite;
+}
+
+/* CENTRO DE LA FLOR */
+.flor::after{
+  content:'';
+  position:absolute;
+  width:15px;
+  height:15px;
+  background: orange;
+  border-radius:50%;
+  top:7px;
+  left:7px;
+}
+
+/* CORAZONES */
+.corazon{
+  position:absolute;
+  color:#ff4d6d;
+  font-size:20px;
+  animation: flotar linear infinite;
+}
+
+/* ANIMACIONES */
+@keyframes subir{
+  from{
+    transform: translateY(0) scale(0.8);
+    opacity:1;
+  }
+  to{
+    transform: translateY(-110vh) scale(1.3);
+    opacity:0;
+  }
+}
+
+@keyframes flotar{
+  from{
+    transform: translateY(0);
+    opacity:1;
+  }
+  to{
+    transform: translateY(-100vh);
+    opacity:0;
+  }
+}
+
+@keyframes aparecer{
+  from{
+    opacity:0;
+    transform: translateY(-30px);
+  }
+  to{
+    opacity:1;
+    transform: translateY(0);
+  }
+}
+
+/* ANIMACIÓN TEXTO CENTRO */
+@keyframes aparecerCentro{
+  from{
+    opacity:0;
+    transform: translate(-50%, -60%);
+  }
+  to{
+    opacity:1;
+    transform: translate(-50%, -50%);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌼 Para alguien especial 🌼</h1>
+
+<!-- 💛 TEXTO CENTRADO -->
+<div id="centro">Estas flores amarillas son para recordarte lo increíble que eres, 
+                 Talvez no sean de verdad pero quise hacer un detalle unico para ti</div>
+
+<div id="mensaje">Hoy te regalo flores amarillas 💛</div>
+
+<script>
+
+// 🌼 FLORES DESDE ABAJO
+for(let i=0;i<30;i++){
+  let flor = document.createElement("div");
+  flor.classList.add("flor");
+
+  flor.style.left = Math.random()*100 + "vw";
+  flor.style.bottom = "-50px"; // 👈 salen desde abajo
+  flor.style.animationDuration = (6 + Math.random()*4) + "s";
+  flor.style.animationDelay = Math.random()*5 + "s"; // 👈 aparecen poco a poco
+
+  document.body.appendChild(flor);
+}
+
+// 💖 CORAZONES
+for(let i=0;i<15;i++){
+  let corazon = document.createElement("div");
+  corazon.classList.add("corazon");
+  corazon.innerHTML = "💖";
+
+  corazon.style.left = Math.random()*100 + "vw";
+  corazon.style.bottom = "-20px";
+  corazon.style.animationDuration = (5 + Math.random()*5) + "s";
+  corazon.style.animationDelay = Math.random()*5 + "s";
+
+  document.body.appendChild(corazon);
+}
+
+// 💌 MENSAJE FINAL
+setTimeout(()=>{
+  document.getElementById("mensaje").style.opacity = 1;
+},4000);
+
+</script>
+
+</body>
+</html>
